@@ -1,0 +1,11 @@
+{
+  "name": "amrita-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Amrita Vaish's static portfolio website",
+  "scripts": {
+    "build": "echo 'Build completed - static HTML site'",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d ."
+  }
+}
