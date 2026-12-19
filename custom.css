@@ -1,0 +1,546 @@
+/* ============================================================
+   Amrita Vaish portfolio — additions on top of styles.css
+   ============================================================ */
+
+/* Role descriptor under the main heading */
+.home-module__Hx0lNG__roleDescriptor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.home-module__Hx0lNG__roleDescriptor .sep {
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+/* Hero entrance stagger */
+.home-module__Hx0lNG__heroInner > *:nth-child(1) { animation-delay: 0.05s; }
+.home-module__Hx0lNG__heroInner > *:nth-child(2) { animation-delay: 0.1s; }
+.home-module__Hx0lNG__heroInner > *:nth-child(3) { animation-delay: 0.16s; }
+.home-module__Hx0lNG__heroInner > *:nth-child(4) { animation-delay: 0.22s; }
+.home-module__Hx0lNG__heroInner > *:nth-child(5) { animation-delay: 0.28s; }
+.home-module__Hx0lNG__heroInner > *:nth-child(6) { animation-delay: 0.34s; }
+.home-module__Hx0lNG__heroInner > *:nth-child(7) { animation-delay: 0.4s; }
+
+/* Social panel slides in after the hero text */
+.home-module__Hx0lNG__socialPanel {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.5s ease 0.55s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
+}
+
+.home-module__Hx0lNG__socialPanel.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-module__Hx0lNG__socialPanel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Rotating role text in the hero meta line */
+.hero-meta-role::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--accent-primary);
+  animation: hero-caret 1.1s steps(2, start) infinite;
+}
+
+@keyframes hero-caret {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-meta-role::after { animation: none; }
+}
+
+/* Monogram logo for experience cards (replaces company image) */
+.exp-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-input);
+  color: var(--accent-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Section headings: light clean sans + one handwritten word */
+.Section-module__BZ7-0a__title,
+.Education-module__1yUv-a__sectionTitle {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.05;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.Education-module__1yUv-a__sectionTitle {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.Contact-module__DIbnYa__subtitle {
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.heading-script {
+  display: inline-block;
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  font-size: 1.2em;
+  line-height: 1;
+  color: var(--accent-primary);
+  transform: rotate(-4deg);
+  margin: 0 0.08em;
+}
+
+/* Experience logo images */
+.exp-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.exp-logo--dark {
+  background: #000;
+  overflow: hidden;
+}
+
+.exp-logo--light {
+  background: #fff;
+  overflow: hidden;
+}
+
+/* About profile photo */
+.about-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+
+/* About avatar monogram */
+.about-avatar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(14, 203, 129, 0.28), transparent 62%),
+    #12161a;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  user-select: none;
+}
+
+.about-avatar span {
+  color: var(--accent-primary);
+}
+
+/* Hackathon badge for project cards */
+.hackathon-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  background: #8B0000;
+  color: white;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Expandable "+N" tag button on project cards */
+.project-more {
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  border-color: var(--border-color);
+}
+
+.project-more:hover {
+  border-color: var(--accent-primary);
+}
+
+/* Contact form inline errors */
+.Field-module__bfn3sa__error {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.Field-module__bfn3sa__error[hidden] {
+  display: none;
+}
+
+/* Spacing between the project paragraphs */
+.ProjectCard-module__uQSOIq__text + .ProjectCard-module__uQSOIq__text {
+  margin-top: 0.75rem;
+}
+
+/* Keep hidden "show more" blocks hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* GitHub contribution heatmap under the programming cards */
+.gh-heatmap {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.gh-heatmap-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 640px;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Sleeping capybara under the sidebar name */
+.capy-sleep {
+  display: block;
+  width: 92px;
+  height: auto;
+  margin: -0.75rem auto 0.5rem;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Capybara hop when scroll reaches a new section */
+.capy-sleep.capy-jump {
+  animation: capyJump 0.65s ease;
+}
+@keyframes capyJump {
+  0% { transform: translateY(0) scaleY(1); }
+  15% { transform: translateY(0) scaleY(0.88); }
+  45% { transform: translateY(-18px) scaleY(1.05); }
+  70% { transform: translateY(-6px) scaleY(1); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capy-sleep.capy-jump { animation: none; }
+}
+
+/* Project cards (rendered from PROJECTS in script.js) */
+.project-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.project-badge--flagship {
+  background: rgba(14, 203, 129, 0.14);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.project-badge--status {
+  background: var(--surface-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.project-tagline {
+  margin-bottom: 0;
+}
+
+.project-points {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.project-points li::marker {
+  color: var(--accent-primary);
+}
+
+.project-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: var(--space-4);
+  padding: 0.6rem 0.75rem;
+  background: var(--surface-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.project-flow-step {
+  white-space: nowrap;
+}
+
+.project-flow-arrow {
+  color: var(--accent-primary);
+}
+
+/* Flagship card: full width at the top, more visual weight */
+.project-card--featured {
+  grid-column: 1 / -1;
+  border-color: rgba(14, 203, 129, 0.55);
+  background:
+    linear-gradient(160deg, rgba(14, 203, 129, 0.08), transparent 55%),
+    var(--surface-card);
+}
+
+.project-card--featured:hover {
+  border-color: var(--accent-primary);
+}
+
+.project-card--featured .ProjectCard-module__uQSOIq__title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.project-card--featured .project-points {
+  font-size: var(--text-md);
+  gap: 0.6rem;
+}
+
+/* Standard cards: spread content evenly when a neighbor card is taller */
+.project-card:not(.project-card--featured) {
+  justify-content: space-between;
+}
+
+.project-card:not(.project-card--featured) .ProjectCard-module__uQSOIq__links {
+  margin-top: var(--space-4);
+}
+
+/* Project grid: 2 columns on desktop, 1 on mobile */
+@media (min-width: 769px) {
+  .Projects-module__tl4Q0a__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .Projects-module__tl4Q0a__grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================================
+   Scroll motion (reduced motion turns all of this off)
+   ============================================================ */
+
+/* Thin scroll progress bar at the very top */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-primary);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 300;
+  pointer-events: none;
+}
+
+/* Sticky mobile header gets a soft shadow after the hero */
+@media (max-width: 1000px) {
+  .Sidebar-module__WZVnLW__sidebar.is-scrolled {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Section reveal: fade in and slide up 24px, once */
+.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-anim [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Word-by-word reveal for headings and hero name */
+.home-module__Hx0lNG__heroInner > .home-module__Hx0lNG__heroName {
+  animation: none;
+}
+
+.js-anim .word-reveal .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition-delay: calc(var(--wi, 0) * 0.08s);
+}
+
+.js-anim .word-reveal.is-revealed .word {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hidden project cards swipe in one by one when "Show more" is clicked */
+.js-anim .projects-more .project-card[data-reveal] {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  transition-delay: calc(var(--ci, 0) * 0.1s);
+}
+
+.js-anim .projects-more .project-card[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Project card bullets appear one by one after the card shows */
+.js-anim .project-card[data-reveal] .project-points li {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  transition-delay: calc(var(--si, 0) * 0.12s);
+}
+
+.js-anim .project-card[data-reveal].is-revealed .project-points li {
+  opacity: 1;
+  transform: none;
+}
+
+/* Subtle hover lift on project cards */
+.project-card {
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
+.js-anim .project-card[data-reveal].is-revealed:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .home-module__Hx0lNG__heroInner > * {
+    animation: none !important;
+  }
+  .project-card,
+  .project-card:hover {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  #scroll-progress {
+    display: none;
+  }
+}
+
+/* Projects: "Show more projects" collapse wrapper + button */
+.projects-more {
+  overflow: hidden;
+  height: 0;
+  transition: height 0.35s ease;
+}
+
+.projects-more__inner {
+  overflow: hidden;
+}
+
+.projects-more__grid {
+  padding-top: var(--space-5);
+}
+
+.projects-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space-5) auto 0;
+}
+
+.projects-toggle__chevron {
+  display: inline-flex;
+  line-height: 0;
+  transition: transform 0.3s ease;
+}
+
+.projects-toggle[aria-expanded="true"] .projects-toggle__chevron {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 600px) {
+  .projects-toggle {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-more {
+    transition: none;
+  }
+  .projects-toggle__chevron {
+    transition: none;
+  }
+  .projects-more .project-card[data-reveal],
+  .projects-more .project-card[data-reveal].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

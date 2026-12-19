@@ -1,0 +1,9 @@
+# See https://github.com/github/gitignore/blob/main/Node.gitignore
+node_modules
+.env
+.env.local
+dist
+build
+.next
+out
+.DS_Store
